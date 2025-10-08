@@ -1,5 +1,5 @@
 class TodosController < ApplicationController
-
+  before_action :set_todo, only: [:show, :edit, :update, :destroy]
   def index
   @todos = Todo.all
   end
@@ -21,15 +21,12 @@ class TodosController < ApplicationController
   end
 
   def show
-    @todo = Todo.find(params[:id])  
   end
 
   def edit
-    @todo = Todo.find(params[:id])
   end
 
   def update
-    @todo = Todo.find(params[:id])
     if @todo.update(todo_params)
       redirect_to (@todo), notice: "Todo was updated successfully!"
     else
@@ -38,7 +35,6 @@ class TodosController < ApplicationController
   end
 
   def destroy
-    @todo = Todo.find(params[:id])
     @todo.destroy
     flash[:notice] = "「#{@todo.name}」を削除しました。"
     redirect_to todos_path 
@@ -47,7 +43,13 @@ class TodosController < ApplicationController
 
 
   private
+
+  def set_todo
+    @todo = Todo.find(params[:id])
+  end
+
   def todo_params
     params.require(:todo).permit(:name, :description)
   end
+
 end
