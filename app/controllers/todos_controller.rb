@@ -1,4 +1,9 @@
 class TodosController < ApplicationController
+
+  def index
+  @todos = Todo.all
+  end
+
   def new
     @todo = Todo.new
   end
@@ -26,9 +31,10 @@ class TodosController < ApplicationController
   def update
     @todo = Todo.find(params[:id])
     if @todo.update(todo_params)
-      redirect_to todo_path(@todo), notice: "Todo was updated successfully!"
+      redirect_to (@todo), notice: "Todo was updated successfully!"
     else
-      render 'edit'
+      render:edit, status: :unprocessable_entity
+
     end
   end
 
