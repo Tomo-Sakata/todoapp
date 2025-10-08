@@ -34,9 +34,17 @@ class TodosController < ApplicationController
       redirect_to (@todo), notice: "Todo was updated successfully!"
     else
       render:edit, status: :unprocessable_entity
-
     end
   end
+
+  def destroy
+    @todo = Todo.find(params[:id])
+    @todo.destroy
+    flash[:notice] = "「#{@todo.name}」を削除しました。"
+    redirect_to todos_path 
+
+  end
+
 
   private
   def todo_params
