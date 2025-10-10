@@ -1,5 +1,6 @@
 class TodosController < ApplicationController
   before_action :set_todo, only: [:show, :edit, :update, :destroy]
+
   def index
   @todos = Todo.all
   end
@@ -30,17 +31,14 @@ class TodosController < ApplicationController
     if @todo.update(todo_params)
       redirect_to (@todo), notice: "Todo was updated successfully!"
     else
-      render:edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 
   def destroy
-    @todo.destroy
-    flash[:notice] = "「#{@todo.name}」を削除しました。"
-    redirect_to todos_path 
-
+    @todo.destroy 
+    redirect_to todos_path, notice: "「#{@todo.name}」を削除しました。"
   end
-
 
   private
 
